@@ -1,16 +1,2989 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16 декабря — Казахстан</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script><script src="config.js"></script><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:#243a39;font:18px Georgia,serif}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 6%;border-bottom:1px solid #bdb8a8;background:#f5f1e7}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:inherit}button,input{font:inherit}button{cursor:pointer;background:#17575d;color:white;border:1px solid #17575d;padding:12px 19px;border-radius:2px}button.secondary{background:transparent;color:#17575d}button:disabled{opacity:.45;cursor:default}input{padding:12px;border:1px solid #a6a395;background:#fffdf7;max-width:100%;width:320px}main{max-width:1100px;margin:auto;padding:40px 5% 80px}h1{font-size:clamp(48px,9vw,110px);font-weight:normal;line-height:.98;margin:22px 0}h2{font-size:clamp(30px,5vw,55px);font-weight:normal}p{line-height:1.65;max-width:760px}.eyebrow{font:13px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#84682d}.hero{padding:65px 0;border-bottom:1px solid #bdb8a8}.date{font-size:clamp(30px,6vw,70px);color:#99772d}.chapter{padding:32px 0;border-bottom:1px solid #bdb8a8}.timeline{display:grid;grid-template-columns:100px 1fr;gap:12px 24px;align-items:baseline}.timeline strong{font-size:30px;color:#99772d}.actions,.avatars{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.avatars button{font-size:26px;background:#fffdf7;color:#222;border-color:#c4beae}.avatars .selected{outline:3px solid #99772d}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}.options button{min-height:80px;font-size:clamp(18px,3vw,27px)}.options button:nth-child(2){background:#92632c}.options button:nth-child(3){background:#365d80}.options button:nth-child(4){background:#754f58}.timer{font: bold 42px Arial;color:#99772d}.pin{font: bold clamp(40px,9vw,90px) Arial;letter-spacing:5px}#qr{display:inline-block;background:white;padding:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #d0cabc}.notice{color:#8a332c;white-space:pre-wrap}footer{padding:25px 6%;border-top:1px solid #bdb8a8;font-size:15px} [hidden]{display:none!important}@media(max-width:550px){.options{grid-template-columns:1fr}.timeline{grid-template-columns:75px 1fr}main{padding-top:20px}}@media(prefers-reduced-motion:no-preference){main{animation:appear .35s ease}@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}}
-body{background:#f8f7f2;color:#182e32}header{background:#f8f7f2;padding:20px 5%;border:0}header strong{font:600 13px Arial;letter-spacing:2px}main{max-width:1240px;padding:0 5% 70px}.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;border:0;background:#123e45;color:#f8f7f2;padding:7%;margin:0 -1% 45px}.hero h1{font-size:clamp(46px,8vw,108px);max-width:1000px;letter-spacing:-.045em}.hero .eyebrow{color:#e1c68d}.anniversary{font-size:clamp(70px,12vw,150px);color:#e1c68d;line-height:1}.anniversary small{font:18px Arial;color:white}.chapter{display:grid;grid-template-columns:100px 1fr;gap:25px;padding:55px 0;border-bottom:1px solid #d9d8cf}.chapter aside{font-size:48px;color:#a18248}.chapter h2{margin:0 0 20px;letter-spacing:-.035em}.chapter p{font-size:clamp(20px,2.3vw,29px);line-height:1.55;max-width:950px;margin:0}.sources{padding:35px 0;font:14px Arial}.game main{padding-top:40px}.game footer,.game #homeLink{display:none}.game header{background:white}.game{background:#fff}.game h2{font-family:Arial,sans-serif;font-weight:700}.game button{border-radius:8px}.game .options button{min-height:110px}@media(max-width:600px){.chapter{grid-template-columns:1fr;gap:8px;padding:30px 0}.hero{min-height:65vh}.chapter aside{font-size:24px}}  #hostLink,#joinLink{display:none!important}</style></head><body><header><strong>QAZAQSTAN · 1991–2026</strong><nav><a href="#home" id="homeLink"></a><a hidden href="#host" id="hostLink"></a><a hidden href="#join" id="joinLink"></a></nav><button class="secondary" id="lang"></button></header><main id="app"></main><footer>Қазақстан · 16 желтоқсан / 16 декабря</footer><script>
-'use strict';const C=window.APP_CONFIG||{}, app=document.querySelector('#app');let lang=localStorage.getItem('ind_lang')||'ru', db, uid, room, player, role, questions=[], players=[], answers=[], channel, poll, busy=false, stamp='', order=[], avatar=1, pending=false, clockOffset=0;const icons=Array.from('🦅🐺🦊🐻🐼🐯🦁🐱🐶🐰🐸🐨🐵🦉🐧🐬🐳🦋🐝🌻🌙⭐🍀🏔');const t=(r,k)=>lang==='kk'?k:r;const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const $=id=>document.getElementById(id);const btn=(id,label,secondary=false)=>`<button id="${id}" ${secondary?'class="secondary"':''}>${esc(label)}</button>`;function bind(id,fn){if($(id))$(id).onclick=()=>Promise.resolve().then(fn).catch(err)}function err(e){const n=$('notice');if(n)n.textContent=e.message||String(e);else alert(e.message||e)}function shell(html){app.innerHTML=html+'<p id="notice" class="notice" role="alert"></p>'}function nav(){document.documentElement.lang=lang;$('homeLink').textContent=t('История','Тарих');$('hostLink').textContent=t('Ведущий','Жүргізуші');$('joinLink').textContent=t('Участвовать','Қатысу');$('lang').textContent=lang==='ru'?'ҚАЗ':'РУС'}$('lang').onclick=()=>{lang=lang==='ru'?'kk':'ru';localStorage.setItem('ind_lang',lang);nav();stamp='';if(room&&role)render();else route()};
-const chapters=[["01", "До независимости", "Тәуелсіздікке дейін", "В декабре 1986 года в Алма-Ате произошли события Желтоксан. Молодые люди выступили против решения союзного руководства о смене главы республики. 25 октября 1990 года была принята Декларация о государственном суверенитете. Сегодня эта дата отмечается как День Республики. 29 августа 1991 года был закрыт Семипалатинский ядерный полигон. 16 декабря 1991 года Конституционный закон закрепил государственную независимость Казахстана. В 2026 году этой дате исполняется 35 лет.", "1986 жылғы желтоқсанда Алматыда Желтоқсан оқиғасы болды. Жастар республика басшысын ауыстыру туралы одақ басшылығының шешіміне қарсылық білдірді. 1990 жылғы 25 қазанда мемлекеттік егемендік туралы декларация қабылданды. Бұл күн Республика күні ретінде аталып өтеді. 1991 жылғы 29 тамызда Семей ядролық полигоны жабылды. 1991 жылғы 16 желтоқсанда мемлекеттік тәуелсіздік Конституциялық заңмен бекітілді. 2026 жылы тәуелсіздікке 35 жыл толады."], ["02", "Рождение государства", "Мемлекеттің қалыптасуы", "2 марта 1992 года Казахстан вступил в ООН. 4 июня 1992 года были утверждены государственные флаг и герб; сегодня это День государственных символов. Первая Конституция независимого Казахстана была принята 28 января 1993 года. 15 ноября того же года введён тенге, который делится на 100 тиынов. 30 августа 1995 года на референдуме была принята новая Конституция. Эти события заложили правовые и экономические основы самостоятельного государства.", "1992 жылғы 2 наурызда Қазақстан БҰҰ-ға кірді. 1992 жылғы 4 маусымда мемлекеттік ту мен елтаңба бекітілді; бұл күн Мемлекеттік рәміздер күні. 1993 жылғы 28 қаңтарда тәуелсіз Қазақстанның алғашқы Конституциясы қабылданды. Сол жылғы 15 қарашада 100 тиынға бөлінетін теңге енгізілді. 1995 жылғы 30 тамызда референдумда жаңа Конституция қабылданды. Бұл оқиғалар мемлекеттің құқықтық және экономикалық негізін қалады."], ["03", "Язык и символы", "Тіл және рәміздер", "Голубой флаг создал Шакен Ниязбеков. На нём изображены солнце, степной орёл (беркут) и национальный орнамент, а не полумесяц. В центре герба расположен шанырак, по сторонам — крылатые тулпары. Авторы герба — Жандарбек Малибеков и Шот-Аман Уалиханов. Нынешний гимн принят в 2006 году, музыку написал Шамши Калдаяков. Государственный язык — казахский. Символы объединяют представление о доме, мире и общей истории.", "Көгілдір тудың авторы — Шәкен Ниязбеков. Туда жарты ай емес, күн, қыран және ұлттық өрнек бейнеленген. Елтаңбаның ортасында шаңырақ, екі жағында қанатты тұлпарлар бар. Авторлары — Жандарбек Мәлібеков пен Шот-Аман Уәлиханов. Қазіргі әнұран 2006 жылы қабылданды, музыкасын Шәмші Қалдаяқов жазған. Мемлекеттік тіл — қазақ тілі. Рәміздер ортақ үй, бейбітшілік және тарих ұғымдарын біріктіреді."], ["04", "Страна на карте", "Картадағы ел", "Казахстан расположен в Азии и частично в Европе, не имеет выхода к Мировому океану и граничит с пятью странами: Россией, Китаем, Кыргызстаном, Узбекистаном и Туркменистаном. На западе находится Каспийское море — крупнейшее озеро мира; на его берегу расположен Актау. Алматы лежит у подножия Заилийского Алатау. В Туркестане находится мавзолей Ходжи Ахмеда Ясави. Космодром Байконур связан с историей мировой космонавтики. Первым казахским космонавтом стал Токтар Аубакиров в 1991 году.", "Қазақстан Азияда және ішінара Еуропада орналасқан, Дүниежүзілік мұхитқа шығатын жолы жоқ. Ресей, Қытай, Қырғызстан, Өзбекстан және Түрікменстанмен шектеседі. Батысында әлемдегі ең үлкен көл — Каспий теңізі орналасқан, оның жағасында Ақтау қаласы бар. Алматы Іле Алатауының етегінде орналасқан. Түркістанда Қожа Ахмет Ясауи кесенесі бар. Байқоңыр ғарыш айлағы әлемдік ғарыш тарихымен байланысты. 1991 жылы Тоқтар Әубәкіров алғашқы қазақ ғарышкері болды."], ["05", "Новая столица", "Жаңа астана", "До переноса столицы главным городом страны был Алматы. В 1997 году столица перенесена в Акмолу, а в 1998 году город получил название Астана. Сегодня столица снова носит это название. Одним из её узнаваемых сооружений стал Байтерек. В 2010 году Казахстан председательствовал в ОБСЕ, в 2015 году вступил во Всемирную торговую организацию. В 2017 году в Астане прошла международная выставка EXPO на тему «Энергия будущего».", "Астана көшірілгенге дейін елдің бас қаласы Алматы болды. 1997 жылы астана Ақмолаға көшірілді, 1998 жылы қала Астана деп аталды. Бүгінде елорда қайтадан осы атауға ие. Оның танымал нысандарының бірі — Бәйтерек. 2010 жылы Қазақстан ЕҚЫҰ-ға төрағалық етті, 2015 жылы Дүниежүзілік сауда ұйымына кірді. 2017 жылы Астанада «Болашақ энергиясы» тақырыбында EXPO халықаралық көрмесі өтті."], ["06", "Что значит независимость", "Тәуелсіздіктің мәні", "Независимость — это право государства самостоятельно определять свои законы, экономическую политику и международные отношения. Но история страны складывается не только из дат. Она зависит от образования, культуры, труда и ответственности людей. День независимости, который отмечается в декабре, даёт возможность осмыслить этот путь и задуматься о будущем Казахстана.", "Тәуелсіздік — мемлекеттің өз заңдарын, экономикалық саясатын және халықаралық қатынастарын дербес айқындау құқығы. Ел тарихы тек даталардан тұрмайды. Ол білімге, мәдениетке, еңбекке және адамдардың жауапкершілігіне байланысты. Желтоқсанда аталып өтетін Тәуелсіздік күні өткен жолды бағалап, Қазақстанның болашағы туралы ойлануға мүмкіндік береді."]];
-function home(){shell(`<section class="hero"><div class="eyebrow">16 XII 1991 / 2026</div><h1>${t("Казахстан.<br>История независимости","Қазақстан.<br>Тәуелсіздік тарихы")}</h1><div class="anniversary">35 <small>${t("лет независимости","жыл тәуелсіздік")}</small></div></section>${chapters.map(([n,r,k,pr,pk])=>`<section class="chapter"><aside>${n}</aside><article><h2>${t(r,k)}</h2><p>${t(pr,pk)}</p></article></section>`).join("")}<section class="sources"><a href="https://adilet.zan.kz/rus/docs/Z910004400_">${t("Закон о независимости","Тәуелсіздік туралы заң")}</a> · <a href="https://www.akorda.kz/">${t("Акорда","Ақорда")}</a></section>`)}
-async function connect(){if(db&&uid)return;if(!C.SUPABASE_URL||!C.SUPABASE_KEY||C.SUPABASE_URL.includes('YOUR_'))throw Error('Заполни config.js');db=db||supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);let {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session){({data,error}=await db.auth.signInAnonymously());if(error)throw error}uid=data.session.user.id}async function rpc(name,args){const {data,error}=await db.rpc(name,args);if(error)throw error;return data}async function query(q){const {data,error}=await q;if(error)throw error;return data}function stop(){clearInterval(poll);if(channel&&db)db.removeChannel(channel);channel=null;room=null;role=null;player=null;stamp=''}
-function hostForm(){shell(`<div class="eyebrow">Kahoot / Quiz</div><h2>${t('Экран ведущего','Жүргізуші экраны')}</h2>${btn('create',t('Создать комнату','Бөлме құру'))} ${btn('resume',t('Вернуться в комнату','Бөлмеге оралу'),true)}`);bind('create',async()=>{await connect();const r=await rpc('create_room',{p_language:lang});localStorage.setItem('ind_host',r.id);if(location.hash==='#qiuz'||location.hash==='#quiz'){await rpc('finish_game',{p_room_id:r.id});await rpc('switch_to_quiz',{p_room_id:r.id})}location.hash=(location.hash==='#qiuz'||location.hash==='#quiz'?'qiuz':'kahoot')+'/'+r.id});bind('resume',async()=>{await connect();const id=localStorage.getItem('ind_host');if(!id)throw Error(t('Нет сохранённой комнаты','Сақталған бөлме жоқ'));await enter(id,'host')})}
-function joinForm(){const pin=new URLSearchParams(location.search).get('pin')||'';shell(`<h2>${t('Войти в игру','Ойынға қосылу')}</h2><p><input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN" value="${esc(pin)}"></p><p><input id="nick" maxlength="30" placeholder="${t('Имя или никнейм','Аты немесе лақап аты')}"></p><p>${t('Выбери аватар','Аватар таңда')}</p><div class="avatars">${icons.map((a,i)=>`<button data-avatar="${i+1}" class="${i===0?'selected':''}">${a}</button>`).join('')}</div>${btn('joinNow',t('Подключиться','Қосылу'))}`);avatar=1;document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{avatar=+b.dataset.avatar;document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===b))});bind('joinNow',async()=>{const pin=$('pin').value.trim(),nick=$('nick').value.trim();if(!/^\d{6}$/.test(pin)||!nick)throw Error(t('Введи PIN и имя','PIN мен атыңды енгіз'));await connect();player=await rpc('join_room',{p_pin:pin,p_nickname:nick,p_avatar:avatar});await enter(player.room_id,'player')})}
-async function enter(id,r){role=r;room={id};stamp='';await refresh();if(role==='host'&&room.host_id!==uid){stop();throw Error('Нет доступа')}if(channel)db.removeChannel(channel);channel=db.channel('room-'+id).on('postgres_changes',{event:'*',schema:'public',table:'rooms',filter:'id=eq.'+id},()=>refresh().catch(err)).on('postgres_changes',{event:'*',schema:'public',table:'players',filter:'room_id=eq.'+id},()=>refresh().catch(err)).on('postgres_changes',{event:'*',schema:'public',table:'answers',filter:'room_id=eq.'+id},()=>refresh().catch(err)).subscribe();clearInterval(poll);poll=setInterval(()=>refresh().catch(err),1800)}
-async function refresh(){if(busy||!room)return;busy=true;const id=room.id;try{const r=await query(db.from('rooms').select('*').eq('id',id).single());const [ps,qs,as]=await Promise.all([query(db.from('players').select('*').eq('room_id',id)),query(db.from('questions').select('*').eq('mode',r.mode).order('position')),query(db.from('answers').select('*').eq('room_id',id))]);if(!room||room.id!==id)return;room=r;players=ps;questions=qs;answers=as;if(role==='player')player=ps.find(p=>p.user_id===uid);render()}finally{busy=false}}
-function current(){return questions.find(q=>q.position===room.current_question)}function remaining(){return Math.max(0,Math.min(30,Math.ceil((Date.parse(room.question_started_at)+room.question_duration*1000-Date.now()-clockOffset)/1000)))}function ranking(){const key=room.status==='finished'?'total_score':room.mode+'_score';return [...players].sort((a,b)=>b[key]-a[key]).map((p,i)=>`<div class="row"><span>${i+1}. ${icons[p.avatar-1]||''} ${esc(p.nickname)}</span><strong>${p[key]}</strong></div>`).join('')}
-async function action(name,extra={}){await rpc(name,{p_room_id:room.id,...extra});await refresh()}function render(){if(!room)return;const q=current(), own=q&&player&&answers.find(a=>a.player_id===player.id&&a.question_id===q.id), count=q?answers.filter(a=>a.question_id===q.id).length:0;const key=[role,lang,room.mode,room.status,room.current_question,room.question_started_at].join('|');if(key===stamp){if($('ranking'))$('ranking').innerHTML=ranking();if($('count'))$('count').textContent=count+' / '+players.length;if($('playerCount'))$('playerCount').textContent=players.length;if(own&&$('answerArea'))$('answerArea').innerHTML=t('Ответ принят','Жауап қабылданды');return}stamp=key;order=[];pending=false;const title=room.mode==='kahoot'?'Kahoot':'Quiz', host=role==='host';let html=`<div class="eyebrow">${title} · ${esc(room.pin)}</div>`;if(room.status==='waiting'){html+=`<h2>${t('Комната ожидания','Күту бөлмесі')}</h2>`;if(host)html+=`<div class="pin">${esc(room.pin)}</div><div id="qr"></div><p>${t('Участников','Қатысушылар')}: <span id="playerCount">${players.length}</span></p>${btn('next',t('Начать','Бастау'))}`;else html+=`<p>${esc(player?.nickname)} · ${t('Ожидаем ведущего','Жүргізушіні күтеміз')}</p>`;html+='<div id="ranking">'+ranking()+'</div>';shell(html);if(host){const u=new URL(location.href);u.search='';u.searchParams.set('pin',room.pin);u.hash='join';if(window.QRCode)new QRCode($('qr'),{text:u.href,width:160,height:160});bind('next',()=>action('start_question',{p_position:1}))}return}if(room.status==='question'&&q){const opts=q['options_'+lang]||[];html+=`<div class="timer" id="timer">${remaining()}</div><div class="eyebrow">${q.position} / ${questions.length}</div><h2>${esc(q['question_'+lang])}</h2>`;if(q.image_url&&/^https:\/\//.test(q.image_url))html+=`<img style="max-width:100%;max-height:260px" src="${esc(q.image_url)}" alt="">`;if(host){html+=`<div class="options">${opts.map(x=>`<button disabled>${esc(x)}</button>`).join('')}</div><p>${t('Ответили','Жауап берді')}: <span id="count">${count} / ${players.length}</span></p>${btn('close',t('Завершить вопрос','Сұрақты аяқтау'))}`}else{html+='<div id="answerArea">';if(own)html+=t('Ответ принят','Жауап қабылданды');else if(q.type==='text')html+=`<input id="textAnswer" maxlength="120"> ${btn('send',t('Ответить','Жауап беру'))}`;else if(q.type==='order')html+=`<p>${t('Нажимай в правильном порядке','Дұрыс ретпен бас')}</p><div id="ordered"></div><div class="options">${opts.map((x,i)=>`<button data-order="${i}">${esc(x)}</button>`).join('')}</div>${btn('reset',t('Сбросить','Тазарту'),true)} ${btn('send',t('Ответить','Жауап беру'))}`;else html+=`<div class="options">${(q.type==='boolean'?[t('Правда','Дұрыс'),t('Ложь','Бұрыс')]:opts).map((x,i)=>`<button data-choice="${i}">${esc(x)}</button>`).join('')}</div>`;html+='</div>'}shell(html);bind('close',()=>action('finish_question'));if(!host&&!own){document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>submit(q.type==='boolean'?b.dataset.choice==='0':+b.dataset.choice).catch(err));document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>{order.push(+b.dataset.order);b.disabled=true;$('ordered').textContent=order.map(i=>opts[i]).join(' → ')});bind('reset',()=>{order=[];$('ordered').textContent='';document.querySelectorAll('[data-order]').forEach(b=>b.disabled=false)});bind('send',()=>{if(q.type==='order'&&order.length!==opts.length)throw Error(t('Выбери все события','Барлық оқиғаны таңда'));const v=q.type==='order'?order:$('textAnswer').value.trim();if(v==='')return;return submit(v)})}return}html+=`<h2>${room.status==='finished'?t('Итоги мероприятия','Іс-шара қорытындысы'):t('Результаты','Нәтижелер')}</h2>`;if(own)html+=`<p>${own.is_correct?t('Правильный ответ','Дұрыс жауап'):t('Неправильный ответ','Қате жауап')} · +${own.points}</p>`;html+='<div id="ranking">'+ranking()+'</div>';if(host&&room.status==='results'){if(room.current_question<questions.length)html+=btn('next',t('Следующий вопрос','Келесі сұрақ'));else if(room.mode==='kahoot')html+=btn('switch',t('Начать Quiz','Quiz бастау'));else html+=btn('finish',t('Общий итог','Жалпы қорытынды'))}shell(html);bind('next',()=>action('start_question',{p_position:room.current_question+1}));bind('switch',()=>action('switch_to_quiz'));bind('finish',()=>action('finish_game'))}
-async function submit(value){if(pending||remaining()<=0)return;pending=true;try{await rpc('submit_answer',{p_room_id:room.id,p_question_id:current().id,p_answer:value});if($('answerArea'))$('answerArea').textContent=t('Ответ принят','Жауап қабылданды');await refresh()}finally{pending=false}}
-let closing=false;setInterval(()=>{if(!room||room.status!=='question')return;const n=remaining();if($('timer'))$('timer').textContent=n;if(n===0&&role==='host'&&!closing){closing=true;action('finish_question').catch(err).finally(()=>closing=false)}},250);function route(){stop();nav();const h=location.hash;document.body.classList.toggle('game',!!h&&h!=='#home');if(h==='#kahoot'||h==='#qiuz'||h==='#quiz'||h==='#host'){hostForm();}else if(/^#(?:kahoot|qiuz|quiz)\/[0-9a-f-]+$/i.test(h)){connect().then(()=>enter(h.split('/')[1],'host')).catch(err);}else if(h==='#join'||(!h&&new URLSearchParams(location.search).has('pin')))joinForm();else home()}window.addEventListener('hashchange',route);route();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<title>Независимость Казахстана</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="./config.js"></script>
+
+<style>
+:root {
+    --background: #f5f5f7;
+    --text: #1d1d1f;
+    --muted: #68686d;
+    --accent: #0071e3;
+    --white: #fff;
+    --green: #218739;
+    --red: #d52b43;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--background);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.site-header {
+    position: fixed;
+    z-index: 100;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1100px, calc(100% - 28px));
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px 0 24px;
+    border-radius: 34px;
+    background: rgba(250, 250, 252, .76);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, .08),
+        inset 0 1px 1px rgba(255, 255, 255, .9);
+    border: 1px solid rgba(255, 255, 255, .65);
+    transition:
+        transform .45s cubic-bezier(.2,.8,.2,1),
+        background .4s,
+        box-shadow .4s;
+    animation: headerIn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.site-header.hidden {
+    transform: translate(-50%, -110px);
+}
+
+.site-header.scrolled {
+    background: rgba(250, 250, 252, .9);
+    box-shadow: 0 5px 30px rgba(0,0,0,.1);
+}
+
+@keyframes headerIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -30px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+.brand {
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -.4px;
+}
+
+.language-wrapper {
+    position: relative;
+}
+
+.language-button {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0,0,0,.055);
+    color: var(--text);
+    transition: transform .3s, background .3s;
+}
+
+.language-button:hover {
+    background: rgba(0,0,0,.1);
+}
+
+.language-button:active {
+    transform: scale(.87);
+}
+
+.language-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.language-menu {
+    position: absolute;
+    right: 0;
+    top: 54px;
+    width: 190px;
+    padding: 7px;
+    border-radius: 20px;
+    background: rgba(250,250,252,.95);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 10px 40px rgba(0,0,0,.13);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(.92);
+    transform-origin: top right;
+    transition: all .25s cubic-bezier(.2,.8,.2,1);
+}
+
+.language-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.language-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    background: transparent;
+    padding: 14px;
+    border-radius: 13px;
+    text-align: left;
+    color: var(--text);
+}
+
+.language-menu button:hover {
+    background: rgba(0,0,0,.05);
+}
+
+.language-menu button.active::after {
+    content: "✓";
+    color: var(--accent);
+}
+
+/* PRESENTATION */
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: #07566f;
+    color: white;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.65);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 160px 6% 100px;
+}
+
+.hero h1 {
+    max-width: 950px;
+    font-size: clamp(48px, 8vw, 110px);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -.055em;
+    margin: 0 0 24px;
+}
+
+.hero p {
+    font-size: clamp(18px, 2.5vw, 27px);
+    margin: 0;
+    font-weight: 400;
+}
+
+.section {
+    padding: 110px 6%;
+    overflow: hidden;
+}
+
+.section-inner {
+    width: min(1200px, 100%);
+    margin: auto;
+}
+
+.section h2 {
+    font-size: clamp(34px, 5vw, 68px);
+    font-weight: 700;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin: 0 0 30px;
+}
+
+.section p {
+    font-size: clamp(17px, 1.6vw, 22px);
+    line-height: 1.7;
+    margin: 0 0 22px;
+}
+
+.white {
+    background: #fff;
+}
+
+.light {
+    background: #f5f5f7;
+}
+
+.dark {
+    background: #111;
+    color: #f5f5f7;
+}
+
+.blue {
+    background: #e6f1f7;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(30px, 6vw, 90px);
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    min-height: 260px;
+    max-height: 650px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #d9e1e5;
+}
+
+.photo-wide {
+    aspect-ratio: 16 / 9;
+    max-height: 700px;
+    min-height: 200px;
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: .65;
+    margin-top: 12px;
+}
+
+.timeline {
+    margin-top: 50px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 30px;
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(128,128,128,.22);
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-item strong {
+    font-size: 25px;
+    letter-spacing: -.8px;
+}
+
+.timeline-item p {
+    margin: 0;
+}
+
+.large-number {
+    font-size: clamp(100px, 20vw, 260px);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -.08em;
+    margin: 0;
+}
+
+.symbols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin: 50px 0;
+}
+
+.symbol {
+    text-align: center;
+}
+
+.symbol img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+}
+
+.symbol h3 {
+    font-size: 25px;
+    margin: 25px 0 12px;
+}
+
+.symbol p {
+    font-size: 17px;
+}
+
+.photo-section {
+    min-height: 75svh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: white;
+    background: #173b50;
+}
+
+.photo-section > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.55);
+}
+
+.photo-section .section-inner {
+    position: relative;
+    padding: 100px 6%;
+}
+
+.photo-section h2 {
+    font-size: clamp(40px, 6vw, 80px);
+    letter-spacing: -.05em;
+    max-width: 800px;
+    margin: 0 0 25px;
+}
+
+.photo-section p {
+    max-width: 850px;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.6;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .8s ease,
+        transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.exit {
+    opacity: 0;
+    transform: translateY(-25px);
+}
+
+.reveal-delay {
+    transition-delay: .15s;
+}
+
+/* FOOTER */
+
+.site-footer {
+    padding: 42px 6%;
+    background: #f5f5f7;
+    color: #6e6e73;
+    text-align: center;
+    font-size: 14px;
+}
+
+.game-links {
+    padding: 25px 20px 60px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: #f5f5f7;
+}
+
+.game-link {
+    padding: 14px 32px;
+    border-radius: 25px;
+    background: #1d1d1f;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform .25s, opacity .25s;
+}
+
+.game-link:hover {
+    transform: translateY(-3px);
+}
+
+.game-link:active {
+    transform: scale(.96);
+}
+
+/* GAME INTERFACE */
+
+body.game {
+    background: #f5f5f7;
+}
+
+body.game .site-header,
+body.game .site-footer,
+body.game .game-links {
+    display: none !important;
+}
+
+body.game #app {
+    min-height: 100svh;
+    width: min(1150px, 100%);
+    margin: auto;
+    padding: 35px 24px;
+}
+
+.game-screen {
+    animation: screenIn .35s ease both;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-home {
+    min-height: calc(100svh - 70px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.game-title {
+    font-size: clamp(55px, 10vw, 120px);
+    letter-spacing: -.065em;
+    font-weight: 800;
+    margin: 0 0 16px;
+}
+
+.game h1 {
+    letter-spacing: -.045em;
+}
+
+.game h2 {
+    font-size: clamp(24px, 4vw, 46px);
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+.game-subtitle {
+    color: #737378;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    border: none;
+    border-radius: 13px;
+    padding: 16px 25px;
+    background: #0071e3;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    background: #0077ed;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn.secondary {
+    background: #e5e5ea;
+    color: #1d1d1f;
+}
+
+.btn.secondary:hover {
+    background: #d8d8de;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.panel {
+    padding: clamp(22px, 4vw, 45px);
+    background: white;
+    border-radius: 24px;
+}
+
+.center {
+    text-align: center;
+}
+
+.join-panel {
+    max-width: 470px;
+    margin: 30px auto;
+}
+
+.field {
+    width: 100%;
+    padding: 17px;
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+    background: #fafafa;
+    color: #1d1d1f;
+    outline: none;
+    margin-bottom: 12px;
+    transition: border .2s, box-shadow .2s;
+}
+
+.field:focus {
+    border-color: #0071e3;
+    box-shadow: 0 0 0 3px rgba(0,113,227,.13);
+}
+
+.pin-input {
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: 7px;
+    text-align: center;
+}
+
+.avatars {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 20px 0 28px;
+}
+
+.avatar {
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    background: #f1f1f4;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    padding: 0;
+    transition: transform .2s, background .2s;
+}
+
+.avatar.selected {
+    border-color: #0071e3;
+    background: #e0efff;
+    transform: scale(1.08);
+}
+
+.pin {
+    font-size: clamp(60px, 12vw, 145px);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+#qr {
+    width: fit-content;
+    margin: 25px auto;
+    padding: 14px;
+    background: white;
+}
+
+.lobby {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.player-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.player-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #f0f0f3;
+    border-radius: 24px;
+    font-weight: 600;
+}
+
+.question-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.question-number {
+    font-size: 15px;
+    color: #737378;
+    font-weight: 600;
+}
+
+.timer {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: #1d1d1f;
+    color: white;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer.urgent {
+    background: #d52b43;
+    animation: pulse .6s ease infinite alternate;
+}
+
+@keyframes pulse {
+    to { transform: scale(1.08); }
+}
+
+.progress {
+    height: 6px;
+    border-radius: 10px;
+    background: #e5e5ea;
+    overflow: hidden;
+    margin: 20px 0 35px;
+}
+
+#progressBar {
+    height: 100%;
+    border-radius: inherit;
+    background: #0071e3;
+    transition: width .25s linear;
+}
+
+.question-text {
+    text-align: center;
+    margin: 30px auto 40px;
+    max-width: 950px;
+}
+
+.question-image {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.option {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: none;
+    border-radius: 14px;
+    padding: 22px;
+    color: white;
+    font-size: clamp(17px, 2.5vw, 26px);
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    transition: transform .2s, opacity .2s;
+}
+
+.option:active {
+    transform: scale(.97);
+}
+
+.option:nth-child(1) {
+    background: #d52b43;
+}
+
+.option:nth-child(2) {
+    background: #2164cf;
+}
+
+.option:nth-child(3) {
+    background: #a86c00;
+}
+
+.option:nth-child(4) {
+    background: #218739;
+}
+
+.option:nth-child(n+5) {
+    background: #6b48b6;
+}
+
+.option:disabled {
+    opacity: 1;
+}
+
+.option.chosen {
+    opacity: .4;
+}
+
+.option-shape {
+    flex: 0 0 30px;
+    font-size: 30px;
+}
+
+.quiz-mode .option {
+    background: #f0f0f5;
+    color: #1d1d1f;
+    border: 1px solid #e1e1e6;
+}
+
+.quiz-mode .option:hover {
+    background: #e5edf9;
+}
+
+.quiz-mode .option-shape {
+    color: #0071e3;
+}
+
+.waiting-answer {
+    text-align: center;
+    padding: 60px 15px;
+}
+
+.check-circle {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: #e0f0ff;
+    color: #0071e3;
+    font-size: 36px;
+}
+
+.ranking {
+    margin-top: 25px;
+}
+
+.rank-row {
+    display: grid;
+    grid-template-columns: 35px 40px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    margin-bottom: 8px;
+    background: white;
+    border-radius: 13px;
+    animation: screenIn .4s ease both;
+}
+
+.rank-row:first-child {
+    background: #fff2c7;
+}
+
+.rank-avatar {
+    font-size: 25px;
+}
+
+.rank-score {
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.rank-name {
+    overflow-wrap: anywhere;
+}
+
+.result {
+    text-align: center;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.result.correct {
+    background: #def4e4;
+    color: #176b30;
+}
+
+.result.incorrect {
+    background: #fce4e7;
+    color: #a52337;
+}
+
+.result-points {
+    font-size: 50px;
+    font-weight: 750;
+    margin: 15px 0;
+}
+
+.notice {
+    color: #b42318;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.muted {
+    color: #737378;
+}
+
+.full-width {
+    width: 100%;
+}
+
+@media (max-width: 750px) {
+    .site-header {
+        top: 10px;
+        height: 58px;
+        padding-left: 18px;
+    }
+
+    .brand {
+        font-size: 14px;
+    }
+
+    .hero-content {
+        padding: 140px 6% 70px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .split,
+    .lobby {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .symbols {
+        gap: 25px;
+    }
+
+    .symbol img {
+        height: 150px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .photo {
+        aspect-ratio: 4 / 3;
+    }
+
+    body.game #app {
+        padding: 20px 14px;
+    }
+
+    .option {
+        min-height: 115px;
+        padding: 15px;
+        gap: 10px;
+        font-size: 16px;
+    }
+
+    .option-shape {
+        font-size: 20px;
+        flex-basis: 20px;
+    }
+
+    .actions .btn {
+        flex: 1 1 150px;
+    }
+
+    .rank-row {
+        padding: 15px 12px;
+        grid-template-columns: 25px 30px 1fr auto;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header" id="header">
+    <a class="brand" href="#" id="brand">
+        Независимость Казахстана
+    </a>
+
+    <div class="language-wrapper">
+        <button class="language-button"
+                id="languageButton"
+                aria-label="Выбрать язык"
+                aria-expanded="false">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round">
+
+                <circle cx="12" cy="12" r="9"/>
+                <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                <path d="M3 12h18M5 7h14M5 17h14"/>
+            </svg>
+        </button>
+
+        <div class="language-menu" id="languageMenu">
+            <button data-lang="ru">Русский</button>
+            <button data-lang="kk">Қазақша</button>
+        </div>
+    </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer" id="footer">
+    Проект 10 класса ко Дню Независимости Казахстана.
+</footer>
+
+<div class="game-links">
+    <a href="#qiuz" class="game-link">Quiz</a>
+    <a href="#kahoot" class="game-link">Kahoot</a>
+</div>
+
+<script>
+"use strict";
+
+const C = window.APP_CONFIG || {};
+const $ = id => document.getElementById(id);
+const app = $("app");
+
+let lang = localStorage.getItem("ind_lang") || "ru";
+
+const t = (ru, kk) => lang === "kk" ? kk : ru;
+
+let db = null;
+let uid = null;
+let room = null;
+let player = null;
+let role = null;
+let questions = [];
+let players = [];
+let answers = [];
+let channel = null;
+let polling = null;
+let observer = null;
+let avatar = 1;
+let busy = false;
+let pending = false;
+let closing = false;
+let stamp = "";
+let order = [];
+let routeVersion = 0;
+
+const icons = [
+    "🦅","🐺","🦊","🐻","🐼","🐯",
+    "🦁","🐱","🐶","🐰","🐸","🐨",
+    "🐵","🦉","🐧","🐬","🐳","🦋",
+    "🐝","🌻","🌙","⭐","🍀","🏔️"
+];
+
+const shapes = ["▲", "◆", "●", "■"];
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+function button(id, text, secondary = false) {
+    return `
+        <button id="${id}"
+                class="btn ${secondary ? "secondary" : ""}">
+            ${esc(text)}
+        </button>
+    `;
+}
+
+function shell(html) {
+    app.innerHTML = `
+        <div class="game-screen">
+            ${html}
+            <p id="notice" class="notice" role="alert"></p>
+        </div>
+    `;
+}
+
+function errorMessage(error) {
+    console.error(error);
+
+    const message = [
+        error.message || String(error),
+        error.code ? "Код: " + error.code : "",
+        error.details || "",
+        error.hint || ""
+    ].filter(Boolean).join("\n");
+
+    if ($("notice")) {
+        $("notice").textContent = message;
+    }
+}
+
+function bind(id, fn) {
+    const el = $(id);
+
+    if (!el) return;
+
+    el.onclick = async () => {
+        try {
+            if ($("notice")) {
+                $("notice").textContent = "";
+            }
+
+            await fn();
+
+        } catch (error) {
+            errorMessage(error);
+        }
+    };
+}
+
+/* LANGUAGE */
+
+$("languageButton").onclick = event => {
+    event.stopPropagation();
+
+    const opened = $("languageMenu").classList.toggle("open");
+
+    $("languageButton").setAttribute(
+        "aria-expanded",
+        String(opened)
+    );
+};
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".language-wrapper")) {
+        $("languageMenu").classList.remove("open");
+        $("languageButton").setAttribute("aria-expanded", "false");
+    }
+});
+
+document.querySelectorAll("[data-lang]").forEach(el => {
+    el.onclick = () => {
+        lang = el.dataset.lang;
+
+        localStorage.setItem("ind_lang", lang);
+
+        $("languageMenu").classList.remove("open");
+        $("languageButton").setAttribute("aria-expanded", "false");
+
+        updateLanguage();
+
+        if (room) {
+            stamp = "";
+            render();
+        } else {
+            route();
+        }
+    };
+});
+
+function updateLanguage() {
+    document.documentElement.lang = lang;
+
+    $("brand").textContent = t(
+        "Независимость Казахстана",
+        "Қазақстанның тәуелсіздігі"
+    );
+
+    $("footer").textContent = t(
+        "Проект 10 класса ко Дню Независимости Казахстана.",
+        "Қазақстанның Тәуелсіздік күніне арналған 10-сынып жобасы."
+    );
+
+    document.querySelectorAll("[data-lang]").forEach(el => {
+        el.classList.toggle(
+            "active",
+            el.dataset.lang === lang
+        );
+    });
+}
+
+/* HEADER ANIMATION */
+
+let lastScroll = 0;
+
+window.addEventListener("scroll", () => {
+    if (document.body.classList.contains("game")) return;
+
+    const y = window.scrollY;
+
+    $("header").classList.toggle("scrolled", y > 50);
+
+    $("header").classList.toggle(
+        "hidden",
+        y > 200 &&
+        y > lastScroll + 5 &&
+        !$("languageMenu").classList.contains("open")
+    );
+
+    lastScroll = y;
+
+}, { passive: true });
+
+/* PHOTOGRAPHS
+
+   Images are retrieved from Wikimedia Commons through
+   its public API. The author and file page are available
+   by clicking the photograph.
+
+   Internet access is required.
+*/
+
+async function loadPhotos() {
+    const images = [...document.querySelectorAll("[data-photo]")];
+
+    await Promise.allSettled(images.map(async img => {
+        const params = new URLSearchParams({
+            action: "query",
+            generator: "search",
+            gsrsearch: img.dataset.photo,
+            gsrnamespace: "6",
+            gsrlimit: "8",
+            prop: "imageinfo",
+            iiprop: "url|mime|extmetadata",
+            iiurlwidth: "1600",
+            format: "json",
+            origin: "*"
+        });
+
+        const response = await fetch(
+            "https://commons.wikimedia.org/w/api.php?" + params
+        );
+
+        if (!response.ok) return;
+
+        const result = await response.json();
+
+        const files = Object.values(result.query?.pages || {})
+            .sort((a,b) => (a.index || 0) - (b.index || 0));
+
+        const file = files.find(p => {
+            const info = p.imageinfo?.[0];
+
+            return info &&
+                ["image/jpeg", "image/png", "image/webp", "image/svg+xml"]
+                    .includes(info.mime);
+        });
+
+        if (!file || !img.isConnected) return;
+
+        const info = file.imageinfo[0];
+
+        img.src = info.thumburl || info.url;
+
+        const link = img.closest("a");
+
+        if (link) {
+            link.href = info.descriptionurl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+
+        const caption = img.closest("figure")?.querySelector("figcaption");
+
+        if (caption) {
+            const metadata = info.extmetadata || {};
+
+            const parser = new DOMParser();
+
+            const artist = parser.parseFromString(
+                metadata.Artist?.value || "",
+                "text/html"
+            ).body.textContent.trim();
+
+            const license = metadata.LicenseShortName?.value || "";
+
+            caption.textContent = [
+                artist,
+                license,
+                "Wikimedia Commons"
+            ].filter(Boolean).join(" · ");
+        }
+    }));
+}
+
+function photo(query, alt, wide = false) {
+    return `
+        <figure class="reveal">
+            <a href="https://commons.wikimedia.org/">
+                <img
+                    class="photo ${wide ? "photo-wide" : ""}"
+                    data-photo="${esc(query)}"
+                    alt="${esc(alt)}"
+                    loading="lazy">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+    `;
+}
+
+/* APPEARANCE AND DISAPPEARANCE */
+
+function animatePresentation() {
+    if (observer) observer.disconnect();
+
+    observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const el = entry.target;
+
+            if (entry.isIntersecting) {
+                el.classList.remove("exit");
+                el.classList.add("visible");
+
+            } else {
+                el.classList.remove("visible");
+
+                el.classList.toggle(
+                    "exit",
+                    entry.boundingClientRect.bottom < 0
+                );
+            }
+        });
+    }, {
+        threshold: 0.04
+    });
+
+    document.querySelectorAll(".reveal").forEach(el => {
+        observer.observe(el);
+    });
+}
+
+/* PRESENTATION: FIVE SPEAKERS */
+
+function home() {
+    app.innerHTML = `
+
+    <section class="hero">
+        <img class="hero-image"
+             data-photo="Astana Kazakhstan city skyline Ishim river"
+             alt="${t("Панорама Астаны", "Астана көрінісі")}">
+
+        <div class="hero-content reveal">
+            <h1>${t(
+                "Независимость Казахстана",
+                "Қазақстанның тәуелсіздігі"
+            )}</h1>
+
+            <p>${t(
+                "16 декабря. История нашего государства.",
+                "16 желтоқсан. Мемлекетіміздің тарихы."
+            )}</p>
+        </div>
+    </section>
+
+    <!-- SPEAKER 1 -->
+
+    <section class="section white">
+        <div class="section-inner">
+
+            <div class="split">
+                <div class="reveal">
+                    <h2>${t(
+                        "Путь к независимости",
+                        "Тәуелсіздікке жол"
+                    )}</h2>
+
+                    <p>${t(
+                        `Независимость Казахстана стала результатом
+                        длительного исторического пути. В декабре
+                        1986 года в Алма-Ате произошли события
+                        Желтоксан. Молодёжь выступила против решения
+                        союзного руководства о смене главы республики.
+                        Эти события стали важной частью истории
+                        национального самосознания.`,
+                        `Қазақстанның тәуелсіздігі ұзақ тарихи жолдың
+                        нәтижесі болды. 1986 жылғы желтоқсанда Алматыда
+                        Желтоқсан оқиғасы өтті. Жастар одақ басшылығының
+                        республика басшысын ауыстыру туралы шешіміне
+                        қарсылық білдірді. Бұл оқиға ұлттық сананың
+                        қалыптасуында маңызды орын алды.`
+                    )}</p>
+
+                    <p>${t(
+                        `25 октября 1990 года была принята Декларация
+                        о государственном суверенитете Казахской ССР.
+                        Сегодня 25 октября отмечается как День Республики.`,
+                        `1990 жылғы 25 қазанда Қазақ КСР-інің мемлекеттік
+                        егемендігі туралы декларация қабылданды.
+                        Бүгінде 25 қазан Республика күні ретінде аталып өтеді.`
+                    )}</p>
+                </div>
+
+                ${photo(
+                    "Independence monument Republic Square Almaty Kazakhstan",
+                    t("Монумент Независимости в Алматы",
+                      "Алматыдағы Тәуелсіздік монументі")
+                )}
+            </div>
+
+            <div class="timeline reveal">
+
+                <div class="timeline-item">
+                    <strong>29.08.1991</strong>
+                    <p>${t(
+                        "Закрытие Семипалатинского ядерного полигона.",
+                        "Семей ядролық полигонының жабылуы."
+                    )}</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>01.12.1991</strong>
+                    <p>${t(
+                        "Первые всенародные выборы президента Казахстана.",
+                        "Қазақстан Президентінің алғашқы бүкілхалықтық сайлауы."
+                    )}</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>16.12.1991</strong>
+                    <p>${t(
+                        `Принят Конституционный закон
+                        «О государственной независимости
+                        Республики Казахстан».`,
+                        `«Қазақстан Республикасының мемлекеттік
+                        тәуелсіздігі туралы» Конституциялық заң қабылданды.`
+                    )}</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SPEAKER 2 -->
+
+    <section class="section light">
+        <div class="section-inner">
+
+            <div class="split">
+
+                ${photo(
+                    "Kazakhstan tenge banknotes national currency",
+                    t("Национальная валюта Казахстана",
+                      "Қазақстанның ұлттық валютасы")
+                )}
+
+                <div class="reveal">
+                    <h2>${t(
+                        "Новое государство",
+                        "Жаңа мемлекет"
+                    )}</h2>
+
+                    <p>${t(
+                        `После провозглашения независимости Казахстану
+                        предстояло создать собственные государственные
+                        институты, законодательство, финансовую систему
+                        и установить дипломатические отношения
+                        с другими странами.`,
+                        `Тәуелсіздік жарияланғаннан кейін Қазақстан
+                        мемлекеттік институттарын, заңнамасын,
+                        қаржы жүйесін қалыптастырып, басқа елдермен
+                        дипломатиялық қатынастар орнатты.`
+                    )}</p>
+
+                    <p>${t(
+                        `2 марта 1992 года Казахстан вступил
+                        в Организацию Объединённых Наций.
+                        28 января 1993 года была принята первая
+                        Конституция независимого Казахстана.`,
+                        `1992 жылғы 2 наурызда Қазақстан Біріккен Ұлттар
+                        Ұйымына мүше болды. 1993 жылғы 28 қаңтарда
+                        тәуелсіз Қазақстанның алғашқы Конституциясы қабылданды.`
+                    )}</p>
+
+                    <p>${t(
+                        `15 ноября 1993 года была введена национальная
+                        валюта — тенге. Один тенге равен ста тиынам.
+                        30 августа 1995 года на республиканском
+                        референдуме была принята действующая Конституция.`,
+                        `1993 жылғы 15 қарашада ұлттық валюта — теңге
+                        айналымға енгізілді. Бір теңге жүз тиынға тең.
+                        1995 жылғы 30 тамызда республикалық референдумда
+                        қазіргі Конституция қабылданды.`
+                    )}</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SPEAKER 3 -->
+
+    <section class="section white">
+        <div class="section-inner">
+
+            <div class="reveal">
+                <h2>${t(
+                    "Государственные символы",
+                    "Мемлекеттік рәміздер"
+                )}</h2>
+
+                <p>${t(
+                    `4 июня 1992 года были утверждены государственные
+                    флаг и герб Казахстана. Сегодня эта дата отмечается
+                    как День государственных символов.`,
+                    `1992 жылғы 4 маусымда Қазақстанның мемлекеттік
+                    туы мен елтаңбасы бекітілді. Бұл күн Мемлекеттік
+                    рәміздер күні ретінде аталып өтеді.`
+                )}</p>
+            </div>
+
+            <div class="symbols">
+
+                <div class="symbol reveal">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Flag_of_Kazakhstan.svg"
+                        alt="${t("Флаг Казахстана", "Қазақстан туы")}">
+
+                    <h3>${t("Флаг", "Ту")}</h3>
+
+                    <p>${t(
+                        `Автор — Шакен Ниязбеков. Голубой цвет
+                        символизирует мир и единство. Солнце,
+                        степной орёл и национальный орнамент
+                        отражают культурное наследие страны.`,
+                        `Авторы — Шәкен Ниязбеков. Көгілдір түс
+                        бейбітшілік пен бірлікті білдіреді.
+                        Күн, қыран және ұлттық өрнек еліміздің
+                        мәдени мұрасын бейнелейді.`
+                    )}</p>
+                </div>
+
+                <div class="symbol reveal reveal-delay">
+                    <img
+                        data-photo="intitle:Emblem of Kazakhstan.svg"
+                        alt="${t("Герб Казахстана", "Қазақстан елтаңбасы")}">
+
+                    <h3>${t("Герб", "Елтаңба")}</h3>
+
+                    <p>${t(
+                        `Авторы — Жандарбек Малибеков и Шот-Аман
+                        Уалиханов. В центре расположен шанырак,
+                        символ общего дома. По сторонам изображены
+                        крылатые тулпары.`,
+                        `Авторлары — Жандарбек Мәлібеков пен
+                        Шот-Аман Уәлиханов. Ортасында ортақ үйдің
+                        белгісі — шаңырақ, екі жағында қанатты
+                        тұлпарлар бейнеленген.`
+                    )}</p>
+                </div>
+
+            </div>
+
+            <div class="reveal">
+                <h2>${t(
+                    "Гимн и государственный язык",
+                    "Әнұран және мемлекеттік тіл"
+                )}</h2>
+
+                <p>${t(
+                    `Современный государственный гимн Казахстана
+                    был принят в 2006 году. В его основе лежит
+                    песня «Менің Қазақстаным». Автор музыки —
+                    Шамши Калдаяков. Авторы текста — Жумекен
+                    Нажимеденов и Нурсултан Назарбаев.
+                    Государственным языком Республики Казахстан
+                    является казахский язык.`,
+                    `Қазақстанның қазіргі мемлекеттік әнұраны
+                    2006 жылы қабылданды. Оның негізінде
+                    «Менің Қазақстаным» әні жатыр. Музыкасының
+                    авторы — Шәмші Қалдаяқов. Сөзінің авторлары —
+                    Жұмекен Нәжімеденов пен Нұрсұлтан Назарбаев.
+                    Қазақстан Республикасының мемлекеттік тілі —
+                    қазақ тілі.`
+                )}</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SPEAKER 4 -->
+
+    <section class="photo-section">
+        <img data-photo="Charyn Canyon Kazakhstan landscape"
+             alt="${t("Чарынский каньон", "Шарын шатқалы")}">
+
+        <div class="section-inner reveal">
+            <h2>${t(
+                "Казахстан на карте мира",
+                "Қазақстан әлем картасында"
+            )}</h2>
+
+            <p>${t(
+                `Казахстан занимает девятое место в мире по площади
+                территории и является крупнейшим государством,
+                не имеющим выхода к Мировому океану.`,
+                `Қазақстан жер көлемі бойынша әлемде тоғызыншы
+                орында және Дүниежүзілік мұхитқа тікелей шығатын
+                жолы жоқ ең ірі мемлекет.`
+            )}</p>
+        </div>
+    </section>
+
+    <section class="section blue">
+        <div class="section-inner split">
+
+            <div class="reveal">
+
+                <h2>${t(
+                    "Территория и наследие",
+                    "Жер және мұра"
+                )}</h2>
+
+                <p>${t(
+                    `Площадь Казахстана составляет около
+                    2,7 миллиона квадратных километров.
+                    Страна расположена в Центральной Азии
+                    и частично в Европе.`,
+                    `Қазақстанның жер көлемі шамамен
+                    2,7 миллион шаршы километрді құрайды.
+                    Ел Орталық Азияда және ішінара Еуропада орналасқан.`
+                )}</p>
+
+                <p>${t(
+                    `Казахстан граничит с Россией, Китаем,
+                    Кыргызстаном, Узбекистаном и Туркменистаном.
+                    На западе страны находится Каспийское море.
+                    Алматы расположен у подножия Заилийского Алатау.`,
+                    `Қазақстан Ресей, Қытай, Қырғызстан,
+                    Өзбекстан және Түрікменстанмен шектеседі.
+                    Елдің батысында Каспий теңізі орналасқан.
+                    Алматы Іле Алатауының етегінде орналасқан.`
+                )}</p>
+
+                <p>${t(
+                    `В Туркестане находится мавзолей Ходжи Ахмеда
+                    Ясави, включённый в список Всемирного наследия
+                    ЮНЕСКО. На территории Казахстана расположен
+                    космодром Байконур. Первым казахским космонавтом
+                    стал Токтар Аубакиров, совершивший полёт
+                    в космос в 1991 году.`,
+                    `Түркістанда ЮНЕСКО-ның дүниежүзілік мұра
+                    тізіміне енгізілген Қожа Ахмет Ясауи кесенесі
+                    орналасқан. Қазақстан аумағында Байқоңыр
+                    ғарыш айлағы бар. 1991 жылы ғарышқа ұшқан
+                    Тоқтар Әубәкіров алғашқы қазақ ғарышкері болды.`
+                )}</p>
+
+            </div>
+
+            ${photo(
+                "Mausoleum Khoja Ahmed Yasawi Turkestan exterior",
+                t("Мавзолей Ходжи Ахмеда Ясави",
+                  "Қожа Ахмет Ясауи кесенесі")
+            )}
+
+        </div>
+    </section>
+
+    <!-- SPEAKER 5 -->
+
+    <section class="section white">
+        <div class="section-inner">
+
+            <div class="split">
+
+                ${photo(
+                    "Bayterek monument Astana Kazakhstan",
+                    t("Монумент Байтерек", "Бәйтерек монументі")
+                )}
+
+                <div class="reveal">
+                    <h2>${t(
+                        "Новая столица",
+                        "Жаңа астана"
+                    )}</h2>
+
+                    <p>${t(
+                        `В 1997 году столица Казахстана была перенесена
+                        из Алматы в Акмолу. В 1998 году город получил
+                        название Астана. Одним из наиболее известных
+                        символов столицы стал монумент Байтерек.`,
+                        `1997 жылы Қазақстанның астанасы Алматыдан
+                        Ақмолаға көшірілді. 1998 жылы қала Астана
+                        деп аталды. Бәйтерек монументі елорданың
+                        ең танымал нышандарының біріне айналды.`
+                    )}</p>
+
+                    <p>${t(
+                        `Развитие столицы стало важным этапом
+                        формирования современной инфраструктуры
+                        и государственных институтов страны.`,
+                        `Елорданың дамуы заманауи инфрақұрылым
+                        мен мемлекеттік институттардың қалыптасуындағы
+                        маңызды кезең болды.`
+                    )}</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section dark">
+        <div class="section-inner split">
+
+            <div class="reveal">
+                <h2>${t(
+                    "Международное сотрудничество",
+                    "Халықаралық ынтымақтастық"
+                )}</h2>
+
+                <p>${t(
+                    `В 2010 году Казахстан председательствовал
+                    в Организации по безопасности и сотрудничеству
+                    в Европе. В Астане состоялся саммит ОБСЕ.`,
+                    `2010 жылы Қазақстан Еуропадағы қауіпсіздік
+                    және ынтымақтастық ұйымына төрағалық етті.
+                    Астанада ЕҚЫҰ саммиті өтті.`
+                )}</p>
+
+                <p>${t(
+                    `В 2017 году Казахстан принял международную
+                    специализированную выставку EXPO.
+                    Её главной темой стала «Энергия будущего».
+                    Выставка объединила участников из разных стран
+                    для обсуждения энергетики и новых технологий.`,
+                    `2017 жылы Қазақстан EXPO халықаралық
+                    мамандандырылған көрмесін өткізді.
+                    Оның негізгі тақырыбы «Болашақ энергиясы»
+                    болды. Көрме энергетика мен жаңа технологияларды
+                    талқылау үшін түрлі елдердің қатысушыларын біріктірді.`
+                )}</p>
+            </div>
+
+            ${photo(
+                "Nur Alem sphere EXPO 2017 Astana Kazakhstan",
+                t("Павильон Нур Алем", "Нұр Әлем павильоны")
+            )}
+
+        </div>
+    </section>
+
+    <section class="section white">
+        <div class="section-inner center">
+
+            <div class="reveal">
+                <div class="large-number">35</div>
+
+                <h2>${t(
+                    "лет независимости",
+                    "жыл тәуелсіздік"
+                )}</h2>
+
+                <p style="max-width:850px;margin:25px auto">
+                    ${t(
+                        `В 2026 году исполняется 35 лет со дня
+                        провозглашения государственной независимости
+                        Казахстана. Независимость означает возможность
+                        самостоятельно определять будущее страны,
+                        сохранять язык, культуру и историческое наследие.
+                        Будущее Казахстана зависит от знаний,
+                        ответственности и труда новых поколений.`,
+                        `2026 жылы Қазақстанның мемлекеттік тәуелсіздігіне
+                        35 жыл толады. Тәуелсіздік — елдің өз болашағын
+                        дербес айқындау, тілін, мәдениетін және тарихи
+                        мұрасын сақтау мүмкіндігі. Қазақстанның болашағы
+                        жаңа ұрпақтың біліміне, жауапкершілігіне және
+                        еңбегіне байланысты.`
+                    )}
+                </p>
+            </div>
+
+        </div>
+    </section>
+    `;
+
+    animatePresentation();
+    loadPhotos();
+}
+
+/* SUPABASE CONNECTION */
+
+async function connect() {
+    if (db && uid) return;
+
+    if (!C.SUPABASE_URL || !C.SUPABASE_KEY) {
+        throw new Error("Проверь config.js");
+    }
+
+    if (!window.supabase) {
+        throw new Error("Не удалось загрузить Supabase");
+    }
+
+    db = db || window.supabase.createClient(
+        C.SUPABASE_URL,
+        C.SUPABASE_KEY
+    );
+
+    let result = await db.auth.getSession();
+
+    if (result.error) throw result.error;
+
+    if (!result.data.session) {
+        result = await db.auth.signInAnonymously();
+
+        if (result.error) throw result.error;
+    }
+
+    if (!result.data.session?.user?.id) {
+        throw new Error("Supabase не вернул сессию пользователя");
+    }
+
+    uid = result.data.session.user.id;
+}
+
+async function rpc(name, args) {
+    const { data, error } = await db.rpc(name, args);
+
+    if (error) throw error;
+
+    return Array.isArray(data) && data.length === 1
+        ? data[0]
+        : data;
+}
+
+async function query(request) {
+    const { data, error } = await request;
+
+    if (error) throw error;
+
+    return data;
+}
+
+function stop() {
+    clearInterval(polling);
+
+    if (channel && db) {
+        db.removeChannel(channel);
+    }
+
+    if (observer) {
+        observer.disconnect();
+    }
+
+    channel = null;
+    room = null;
+    player = null;
+    role = null;
+    questions = [];
+    players = [];
+    answers = [];
+    stamp = "";
+    pending = false;
+}
+
+/* HOST */
+
+function hostForm(mode) {
+    const title = mode === "quiz" ? "Quiz" : "Kahoot";
+
+    shell(`
+        <div class="game-home">
+
+            <h1 class="game-title">${title}</h1>
+
+            <p class="game-subtitle">
+                ${mode === "quiz" ? 30 : 20}
+                ${t("вопросов", "сұрақ")}
+                · 30 ${t("секунд", "секунд")}
+            </p>
+
+            <div class="actions">
+                ${button(
+                    "create",
+                    t("Создать игру", "Ойын құру")
+                )}
+
+                ${button(
+                    "resume",
+                    t("Продолжить игру", "Ойынды жалғастыру"),
+                    true
+                )}
+            </div>
+
+            <a class="muted" href="#">
+                ${t("На главную", "Басты бетке")}
+            </a>
+
+        </div>
+    `);
+
+    bind("create", async () => {
+        $("create").disabled = true;
+
+        try {
+            await connect();
+
+            const created = await rpc("create_room", {
+                p_language: lang
+            });
+
+            if (!created?.id) {
+                throw new Error("Не получен ID комнаты");
+            }
+
+            localStorage.setItem(
+                "ind_host_" + mode,
+                created.id
+            );
+
+            if (mode === "quiz") {
+                await rpc("finish_game", {
+                    p_room_id: created.id
+                });
+
+                await rpc("switch_to_quiz", {
+                    p_room_id: created.id
+                });
+            }
+
+            location.hash =
+                (mode === "quiz" ? "qiuz" : "kahoot")
+                + "/" + created.id;
+
+        } finally {
+            if ($("create")) {
+                $("create").disabled = false;
+            }
+        }
+    });
+
+    bind("resume", async () => {
+        const id = localStorage.getItem("ind_host_" + mode);
+
+        if (!id) {
+            throw new Error(
+                t("Нет сохранённой игры", "Сақталған ойын жоқ")
+            );
+        }
+
+        location.hash =
+            (mode === "quiz" ? "qiuz" : "kahoot")
+            + "/" + id;
+    });
+}
+
+/* PLAYER JOIN */
+
+function joinForm() {
+    const pin = new URLSearchParams(location.search)
+        .get("pin") || "";
+
+    shell(`
+        <div class="panel join-panel">
+
+            <h1 class="center">
+                ${t("Войти в игру", "Ойынға қосылу")}
+            </h1>
+
+            <input
+                class="field pin-input"
+                id="pin"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="PIN"
+                value="${esc(pin)}">
+
+            <input
+                class="field"
+                id="nick"
+                maxlength="30"
+                autocomplete="off"
+                placeholder="${t("Имя или никнейм", "Аты немесе лақап аты")}">
+
+            <h3>${t("Выбери аватар", "Аватар таңда")}</h3>
+
+            <div class="avatars">
+                ${icons.map((icon,i) => `
+                    <button
+                        class="avatar ${i === 0 ? "selected" : ""}"
+                        data-avatar="${i + 1}"
+                        aria-label="Avatar ${i + 1}">
+                        ${icon}
+                    </button>
+                `).join("")}
+            </div>
+
+            <button id="joinNow" class="btn full-width">
+                ${t("Подключиться", "Қосылу")}
+            </button>
+
+        </div>
+    `);
+
+    avatar = 1;
+
+    document.querySelectorAll("[data-avatar]").forEach(el => {
+        el.onclick = () => {
+            avatar = Number(el.dataset.avatar);
+
+            document.querySelectorAll("[data-avatar]")
+                .forEach(b => {
+                    b.classList.toggle("selected", b === el);
+                });
+        };
+    });
+
+    bind("joinNow", async () => {
+        const pin = $("pin").value.trim();
+        const nickname = $("nick").value.trim();
+
+        if (!/^\d{6}$/.test(pin) || !nickname) {
+            throw new Error(
+                t("Введи PIN и имя", "PIN мен атыңды енгіз")
+            );
+        }
+
+        $("joinNow").disabled = true;
+
+        try {
+            await connect();
+
+            const joined = await rpc("join_room", {
+                p_pin: pin,
+                p_nickname: nickname,
+                p_avatar: avatar
+            });
+
+            if (!joined?.room_id) {
+                throw new Error("Не получен ID комнаты");
+            }
+
+            localStorage.setItem(
+                "ind_player_room",
+                joined.room_id
+            );
+
+            location.hash = "play/" + joined.room_id;
+
+        } finally {
+            if ($("joinNow")) {
+                $("joinNow").disabled = false;
+            }
+        }
+    });
+}
+
+/* ROOM */
+
+async function enter(id, selectedRole, version) {
+    await connect();
+
+    const verified = await query(
+        db.from("rooms")
+            .select("*")
+            .eq("id", id)
+            .single()
+    );
+
+    if (version !== routeVersion) return;
+
+    if (selectedRole === "host" && verified.host_id !== uid) {
+        throw new Error(
+            t(
+                "Эта комната создана другой сессией. Создай новую игру.",
+                "Бұл бөлме басқа сессияда құрылған. Жаңа ойын құр."
+            )
+        );
+    }
+
+    if (selectedRole === "player") {
+        const membership = await query(
+            db.from("players")
+                .select("*")
+                .eq("room_id", id)
+                .eq("user_id", uid)
+                .maybeSingle()
+        );
+
+        if (!membership) {
+            location.hash = "join";
+            return;
+        }
+
+        player = membership;
+    }
+
+    if (version !== routeVersion) return;
+
+    role = selectedRole;
+    room = verified;
+    stamp = "";
+
+    await refresh();
+
+    if (version !== routeVersion) return;
+
+    channel = db.channel(
+        "independence-" + id + "-" + version
+    );
+
+    for (const table of ["rooms", "players", "answers"]) {
+        channel.on("postgres_changes", {
+            event: "*",
+            schema: "public",
+            table: table,
+            filter:
+                (table === "rooms" ? "id" : "room_id")
+                + "=eq." + id
+
+        }, () => refresh().catch(errorMessage));
+    }
+
+    channel.subscribe();
+
+    clearInterval(polling);
+
+    polling = setInterval(() => {
+        refresh().catch(errorMessage);
+    }, 2200);
+}
+
+async function refresh() {
+    if (busy || !room) return;
+
+    busy = true;
+
+    const id = room.id;
+    const version = routeVersion;
+
+    try {
+        const r = await query(
+            db.from("rooms")
+                .select("*")
+                .eq("id", id)
+                .single()
+        );
+
+        const [ps, qs, as] = await Promise.all([
+            query(
+                db.from("players")
+                    .select("*")
+                    .eq("room_id", id)
+            ),
+
+            query(
+                db.from("questions")
+                    .select("*")
+                    .eq("mode", r.mode)
+                    .order("position")
+            ),
+
+            query(
+                db.from("answers")
+                    .select("*")
+                    .eq("room_id", id)
+            )
+        ]);
+
+        if (
+            version !== routeVersion ||
+            !room ||
+            room.id !== id
+        ) return;
+
+        room = r;
+        players = ps || [];
+        questions = qs || [];
+        answers = as || [];
+
+        if (role === "player") {
+            player = players.find(p => p.user_id === uid);
+        }
+
+        document.body.classList.toggle(
+            "quiz-mode",
+            room.mode === "quiz"
+        );
+
+        render();
+
+    } finally {
+        busy = false;
+    }
+}
+
+function current() {
+    return questions.find(
+        q => q.position === room?.current_question
+    );
+}
+
+function remaining() {
+    if (!room?.question_started_at) return 30;
+
+    const duration = Number(room.question_duration || 30);
+
+    return Math.max(0, Math.min(
+        duration,
+        Math.ceil(
+            (
+                Date.parse(room.question_started_at)
+                + duration * 1000
+                - Date.now()
+            ) / 1000
+        )
+    ));
+}
+
+function ranking() {
+    const key = room.status === "finished"
+        ? "total_score"
+        : room.mode + "_score";
+
+    return [...players]
+        .sort((a,b) => Number(b[key]) - Number(a[key]))
+        .map((p,i) => `
+            <div class="rank-row">
+                <span>${i + 1}</span>
+
+                <span class="rank-avatar">
+                    ${icons[p.avatar - 1] || ""}
+                </span>
+
+                <span class="rank-name">
+                    ${esc(p.nickname)}
+                </span>
+
+                <span class="rank-score">
+                    ${Number(p[key] || 0).toLocaleString("ru-RU")}
+                </span>
+            </div>
+        `).join("");
+}
+
+function playerList() {
+    return players.map(p => `
+        <div class="player-chip">
+            <span>${icons[p.avatar - 1] || ""}</span>
+            <span>${esc(p.nickname)}</span>
+        </div>
+    `).join("");
+}
+
+async function action(name, extra = {}) {
+    if (!room) return;
+
+    await rpc(name, {
+        p_room_id: room.id,
+        ...extra
+    });
+
+    await refresh();
+}
+
+/* GAME RENDERING */
+
+function render() {
+    if (!room) return;
+
+    const q = current();
+    const host = role === "host";
+
+    const own = q && player && answers.find(
+        a => a.player_id === player.id &&
+             a.question_id === q.id
+    );
+
+    const count = q
+        ? answers.filter(a => a.question_id === q.id).length
+        : 0;
+
+    const key = [
+        role,
+        lang,
+        room.mode,
+        room.status,
+        room.current_question,
+        room.question_started_at
+    ].join("|");
+
+    if (key === stamp) {
+        if ($("ranking")) {
+            $("ranking").innerHTML = ranking();
+        }
+
+        if ($("playerList")) {
+            $("playerList").innerHTML = playerList();
+        }
+
+        if ($("playerCount")) {
+            $("playerCount").textContent = players.length;
+        }
+
+        if ($("count")) {
+            $("count").textContent =
+                count + " / " + players.length;
+        }
+
+        if (own && $("answerArea")) {
+            $("answerArea").innerHTML = acceptedAnswer();
+        }
+
+        return;
+    }
+
+    stamp = key;
+    pending = false;
+    order = [];
+
+    if (room.status === "waiting") {
+        renderLobby(host);
+        return;
+    }
+
+    if (room.status === "question" && q) {
+        renderQuestion(q, host, own, count);
+        return;
+    }
+
+    if (room.status === "question" && !q) {
+        shell(`
+            <div class="game-home">
+                <h2>${t("Загрузка вопроса", "Сұрақ жүктелуде")}</h2>
+            </div>
+        `);
+
+        stamp = "";
+        return;
+    }
+
+    renderResults(host, own);
+}
+
+/* LOBBY */
+
+function renderLobby(host) {
+    if (host) {
+        shell(`
+            <div class="lobby">
+
+                <div class="panel center">
+
+                    <h2>
+                        ${t("Подключайтесь", "Қосылыңыз")}
+                    </h2>
+
+                    <div class="pin">${esc(room.pin)}</div>
+
+                    <div id="qr"></div>
+
+                    <p class="muted">
+                        ${t(
+                            "Отсканируйте QR-код",
+                            "QR-кодты сканерлеңіз"
+                        )}
+                    </p>
+
+                    <div class="actions">
+                        ${button(
+                            "copy",
+                            t("Скопировать ссылку", "Сілтемені көшіру"),
+                            true
+                        )}
+                    </div>
+
+                </div>
+
+                <div class="panel center">
+
+                    <h2>
+                        <span id="playerCount">${players.length}</span>
+                        ${t("участников", "қатысушы")}
+                    </h2>
+
+                    <div id="playerList" class="player-grid">
+                        ${playerList()}
+                    </div>
+
+                    <div class="actions">
+                        ${button(
+                            "next",
+                            t("Начать игру", "Ойынды бастау")
+                        )}
+                    </div>
+
+                </div>
+            </div>
+        `);
+
+        const url = new URL(location.href);
+
+        url.search = "";
+        url.searchParams.set("pin", room.pin);
+        url.hash = "join";
+
+        if (window.QRCode) {
+            new QRCode($("qr"), {
+                text: url.href,
+                width: 220,
+                height: 220,
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        bind("copy", async () => {
+            await navigator.clipboard.writeText(url.href);
+
+            $("copy").textContent = t(
+                "Скопировано",
+                "Көшірілді"
+            );
+        });
+
+        bind("next", async () => {
+            if (!questions.length) {
+                throw new Error("В базе отсутствуют вопросы");
+            }
+
+            await action("start_question", {
+                p_position: 1
+            });
+        });
+
+    } else {
+        shell(`
+            <div class="game-home">
+
+                <div style="font-size:100px">
+                    ${icons[(player?.avatar || 1) - 1]}
+                </div>
+
+                <h1>${esc(player?.nickname)}</h1>
+
+                <p class="game-subtitle">
+                    ${t(
+                        "Ты в игре. Ожидаем ведущего.",
+                        "Сен ойынға қосылдың. Жүргізушіні күтеміз."
+                    )}
+                </p>
+
+                <div class="player-grid" id="playerList">
+                    ${playerList()}
+                </div>
+
+            </div>
+        `);
+    }
+}
+
+/* QUESTION */
+
+function acceptedAnswer() {
+    return `
+        <div class="waiting-answer">
+            <div class="check-circle">✓</div>
+
+            <h2>${t("Ответ принят", "Жауап қабылданды")}</h2>
+
+            <p class="muted">
+                ${t(
+                    "Ожидаем остальных участников",
+                    "Басқа қатысушыларды күтеміз"
+                )}
+            </p>
+        </div>
+    `;
+}
+
+function optionHTML(text, i, host, orderMode = false) {
+    return `
+        <button
+            class="option"
+            ${host
+                ? "disabled"
+                : orderMode
+                    ? `data-order="${i}"`
+                    : `data-choice="${i}"`}>
+
+            <span class="option-shape">
+                ${room.mode === "kahoot"
+                    ? shapes[i % 4]
+                    : String.fromCharCode(65 + i)}
+            </span>
+
+            <span>${esc(text)}</span>
+        </button>
+    `;
+}
+
+function renderQuestion(q, host, own, count) {
+    const rawOptions = q["options_" + lang];
+
+    const opts = Array.isArray(rawOptions)
+        ? rawOptions
+        : [];
+
+    const displayed = q.type === "boolean"
+        ? [t("Правда", "Дұрыс"), t("Ложь", "Бұрыс")]
+        : opts;
+
+    const duration = Number(room.question_duration || 30);
+
+    let html = `
+        <div class="panel">
+
+            <div class="question-top">
+
+                <div class="question-number">
+                    ${room.mode === "kahoot" ? "Kahoot" : "Quiz"}
+                    · ${q.position} / ${questions.length}
+                </div>
+
+                <div class="timer" id="timer">
+                    ${remaining()}
+                </div>
+
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"
+                     style="width:${remaining() / duration * 100}%">
+                </div>
+            </div>
+
+            <h2 class="question-text">
+                ${esc(q["question_" + lang])}
+            </h2>
+    `;
+
+    if (q.image_url && /^https:\/\//i.test(q.image_url)) {
+        html += `
+            <img class="question-image"
+                 src="${esc(q.image_url)}"
+                 alt="">
+        `;
+    }
+
+    if (host) {
+        if (q.type === "text") {
+            html += `
+                <p class="center muted">
+                    ${t(
+                        "Участники вводят ответ самостоятельно",
+                        "Қатысушылар жауапты өздері енгізеді"
+                    )}
+                </p>
+            `;
+
+        } else {
+            html += `
+                <div class="options">
+                    ${displayed.map((x,i) =>
+                        optionHTML(x,i,true)
+                    ).join("")}
+                </div>
+            `;
+        }
+
+        html += `
+            <div class="center">
+                <p>
+                    ${t("Ответили", "Жауап берді")}:
+                    <strong id="count">
+                        ${count} / ${players.length}
+                    </strong>
+                </p>
+
+                ${button(
+                    "close",
+                    t("Завершить вопрос", "Сұрақты аяқтау"),
+                    true
+                )}
+            </div>
+        `;
+
+    } else {
+        html += '<div id="answerArea">';
+
+        if (own) {
+            html += acceptedAnswer();
+
+        } else if (q.type === "text") {
+            html += `
+                <input class="field"
+                       id="textAnswer"
+                       maxlength="120"
+                       autocomplete="off"
+                       placeholder="${t("Твой ответ", "Жауабың")}">
+
+                <button id="send" class="btn full-width">
+                    ${t("Ответить", "Жауап беру")}
+                </button>
+            `;
+
+        } else if (q.type === "order") {
+            html += `
+                <p class="center muted">
+                    ${t(
+                        "Выбери события в правильном порядке",
+                        "Оқиғаларды дұрыс ретпен таңда"
+                    )}
+                </p>
+
+                <p id="ordered" class="center"></p>
+
+                <div class="options">
+                    ${opts.map((x,i) =>
+                        optionHTML(x,i,false,true)
+                    ).join("")}
+                </div>
+
+                <div class="actions">
+                    ${button(
+                        "reset",
+                        t("Сбросить", "Тазарту"),
+                        true
+                    )}
+
+                    ${button(
+                        "send",
+                        t("Ответить", "Жауап беру")
+                    )}
+                </div>
+            `;
+
+        } else {
+            html += `
+                <div class="options">
+                    ${displayed.map((x,i) =>
+                        optionHTML(x,i,false)
+                    ).join("")}
+                </div>
+            `;
+        }
+
+        html += "</div>";
+    }
+
+    html += "</div>";
+
+    shell(html);
+
+    bind("close", () => action("finish_question"));
+
+    if (host || own) return;
+
+    document.querySelectorAll("[data-choice]").forEach(el => {
+        el.onclick = () => {
+            const value = q.type === "boolean"
+                ? el.dataset.choice === "0"
+                : Number(el.dataset.choice);
+
+            submit(value).catch(errorMessage);
+        };
+    });
+
+    document.querySelectorAll("[data-order]").forEach(el => {
+        el.onclick = () => {
+            order.push(Number(el.dataset.order));
+
+            el.disabled = true;
+            el.classList.add("chosen");
+
+            $("ordered").textContent =
+                order.map(i => opts[i]).join(" → ");
+        };
+    });
+
+    bind("reset", () => {
+        order = [];
+
+        $("ordered").textContent = "";
+
+        document.querySelectorAll("[data-order]").forEach(el => {
+            el.disabled = false;
+            el.classList.remove("chosen");
+        });
+    });
+
+    bind("send", async () => {
+        if (q.type === "order") {
+            if (order.length !== opts.length) {
+                throw new Error(
+                    t(
+                        "Выбери все события",
+                        "Барлық оқиғаларды таңда"
+                    )
+                );
+            }
+
+            await submit(order);
+
+        } else {
+            const value = $("textAnswer").value.trim();
+
+            if (!value) return;
+
+            await submit(value);
+        }
+    });
+}
+
+/* RESULTS */
+
+function renderResults(host, own) {
+    let html = `
+        <h1 class="center">
+            ${room.status === "finished"
+                ? t("Итоги игры", "Ойын қорытындысы")
+                : t("Результаты", "Нәтижелер")}
+        </h1>
+    `;
+
+    if (!host && own) {
+        html += `
+            <div class="result ${own.is_correct
+                ? "correct"
+                : "incorrect"}">
+
+                <h2>
+                    ${own.is_correct
+                        ? t("Правильно!", "Дұрыс!")
+                        : t("Неправильно", "Қате")}
+                </h2>
+
+                <div class="result-points">
+                    +${Number(own.points || 0)}
+                </div>
+
+            </div>
+        `;
+    }
+
+    html += `
+        <div id="ranking" class="ranking">
+            ${ranking()}
+        </div>
+    `;
+
+    if (host && room.status === "results") {
+        html += '<div class="actions">';
+
+        if (room.current_question < questions.length) {
+            html += button(
+                "next",
+                t("Следующий вопрос", "Келесі сұрақ")
+            );
+
+        } else if (room.mode === "kahoot") {
+            html += button(
+                "switch",
+                t("Начать Quiz", "Quiz бастау")
+            );
+
+            html += button(
+                "finish",
+                t("Завершить игру", "Ойынды аяқтау"),
+                true
+            );
+
+        } else {
+            html += button(
+                "finish",
+                t("Завершить игру", "Ойынды аяқтау")
+            );
+        }
+
+        html += "</div>";
+    }
+
+    if (room.status === "finished") {
+        html += `
+            <div class="actions">
+                <a class="btn secondary" href="#">
+                    ${t("На главную", "Басты бетке")}
+                </a>
+            </div>
+        `;
+    }
+
+    shell(html);
+
+    bind("next", () => action("start_question", {
+        p_position: room.current_question + 1
+    }));
+
+    bind("switch", async () => {
+        localStorage.setItem("ind_host_quiz", room.id);
+
+        await action("switch_to_quiz");
+    });
+
+    bind("finish", () => action("finish_game"));
+}
+
+/* SUBMIT ANSWER */
+
+async function submit(value) {
+    if (
+        pending ||
+        !room ||
+        !current() ||
+        remaining() <= 0
+    ) return;
+
+    pending = true;
+
+    const id = room.id;
+    const questionId = current().id;
+
+    const buttons = [
+        ...document.querySelectorAll(
+            "#answerArea button"
+        )
+    ];
+
+    buttons.forEach(el => el.disabled = true);
+
+    try {
+        await rpc("submit_answer", {
+            p_room_id: id,
+            p_question_id: questionId,
+            p_answer: value
+        });
+
+        if (
+            room?.id === id &&
+            current()?.id === questionId &&
+            $("answerArea")
+        ) {
+            $("answerArea").innerHTML = acceptedAnswer();
+        }
+
+        await refresh();
+
+    } catch (error) {
+        buttons.forEach(el => {
+            if (!el.classList.contains("chosen")) {
+                el.disabled = false;
+            }
+        });
+
+        throw error;
+
+    } finally {
+        pending = false;
+    }
+}
+
+/* TIMER */
+
+setInterval(() => {
+    if (!room || room.status !== "question") return;
+
+    const seconds = remaining();
+    const duration = Number(room.question_duration || 30);
+
+    if ($("timer")) {
+        $("timer").textContent = seconds;
+
+        $("timer").classList.toggle(
+            "urgent",
+            seconds <= 5 && seconds > 0
+        );
+    }
+
+    if ($("progressBar")) {
+        $("progressBar").style.width =
+            seconds / duration * 100 + "%";
+    }
+
+    if (seconds === 0) {
+        if (role === "player") {
+            document.querySelectorAll("#answerArea button")
+                .forEach(el => el.disabled = true);
+        }
+
+        if (role === "host" && !closing) {
+            closing = true;
+
+            action("finish_question")
+                .catch(errorMessage)
+                .finally(() => closing = false);
+        }
+    }
+
+}, 250);
+
+/* ROUTER */
+
+function route() {
+    const version = ++routeVersion;
+
+    stop();
+
+    updateLanguage();
+
+    const hash = location.hash;
+
+    const isGame =
+        /^#(kahoot|qiuz|quiz|join|play)(\/|$)/i.test(hash) ||
+        (!hash && new URLSearchParams(location.search).has("pin"));
+
+    document.body.classList.toggle("game", isGame);
+    document.body.classList.remove("quiz-mode");
+
+    $("header").classList.remove("hidden");
+
+    window.scrollTo(0,0);
+
+    if (hash === "#kahoot") {
+        hostForm("kahoot");
+
+    } else if (hash === "#qiuz" || hash === "#quiz") {
+        hostForm("quiz");
+
+    } else if (
+        /^#(kahoot|qiuz|quiz)\/[0-9a-f-]+$/i.test(hash)
+    ) {
+        shell(`
+            <div class="game-home">
+                <h2>${t("Подключение", "Қосылу")}</h2>
+            </div>
+        `);
+
+        enter(
+            hash.split("/")[1],
+            "host",
+            version
+        ).catch(errorMessage);
+
+    } else if (/^#play\/[0-9a-f-]+$/i.test(hash)) {
+        shell(`
+            <div class="game-home">
+                <h2>${t("Подключение", "Қосылу")}</h2>
+            </div>
+        `);
+
+        enter(
+            hash.split("/")[1],
+            "player",
+            version
+        ).catch(errorMessage);
+
+    } else if (
+        hash === "#join" ||
+        (!hash && new URLSearchParams(location.search).has("pin"))
+    ) {
+        joinForm();
+
+    } else {
+        home();
+    }
+}
+
+window.addEventListener("hashchange", route);
+
+route();
+
+/*
+Deployment notes:
+
+1. Existing config.js and Supabase schema are required.
+2. Anonymous sign-ins must be enabled in Supabase.
+3. Photographs are loaded dynamically from Wikimedia Commons.
+   Individual search results and image availability have not
+   been manually verified.
+4. The presentation is divided into five speaking parts.
+   Exact speaking duration depends on delivery speed.
+5. Compatibility with all 50 stored answer keys and live
+   multiplayer behavior has not been tested against the
+   deployed Supabase database.
+6. Game creation links are public. Ownership checks protect
+   existing rooms, but this is not a dedicated administrator
+   authentication system.
+*/
+
+</script>
+</body>
+</html>

@@ -980,6 +980,211 @@ body.game #app {
         transform: none !important;
     }
 }
+/* Animated lobby */
+
+.player-chip {
+    animation: floating 4s ease-in-out infinite;
+}
+
+.player-chip:nth-child(3n) {
+    animation-delay: -.8s;
+}
+
+.player-chip:nth-child(3n+1) {
+    animation-delay: -1.7s;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+/* Question entrance */
+
+.question-text {
+    animation: questionEnter .65s
+        cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes questionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.option {
+    animation: optionEnter .5s
+        cubic-bezier(.16,1,.3,1) both;
+}
+
+.option:nth-child(2) {
+    animation-delay: .08s;
+}
+
+.option:nth-child(3) {
+    animation-delay: .16s;
+}
+
+.option:nth-child(4) {
+    animation-delay: .24s;
+}
+
+@keyframes optionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Victory */
+
+.podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    min-height: 430px;
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.podium-place {
+    width: 30%;
+    text-align: center;
+    opacity: 0;
+    animation: podiumReveal .9s
+        cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.podium-place.third {
+    order: 3;
+    animation-delay: .5s;
+}
+
+.podium-place.second {
+    order: 1;
+    animation-delay: 2.5s;
+}
+
+.podium-place.first {
+    order: 2;
+    animation-delay: 4.5s;
+}
+
+.podium-avatar {
+    width: clamp(65px, 10vw, 110px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #e9e9ed;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    font-size: clamp(35px, 6vw, 65px);
+    overflow: hidden;
+}
+
+.podium-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.podium-name {
+    font-size: clamp(15px, 2vw, 24px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.podium-score {
+    font-size: 16px;
+    margin: 10px 0 20px;
+}
+
+.podium-block {
+    display: grid;
+    place-items: center;
+    border-radius: 12px 12px 0 0;
+    font-size: clamp(45px, 8vw, 90px);
+    font-weight: 800;
+    color: white;
+    transform-origin: bottom;
+    animation: podiumRise 1s ease both;
+    animation-delay: inherit;
+}
+
+.first .podium-block {
+    height: 230px;
+    background: #c99a26;
+}
+
+.second .podium-block {
+    height: 175px;
+    background: #8896a7;
+}
+
+.third .podium-block {
+    height: 125px;
+    background: #a76b46;
+}
+
+@keyframes podiumReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes podiumRise {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 999;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .podium-place {
+        opacity: 1;
+        animation: none;
+    }
+
+    .confetti {
+        display: none;
+    }
+}
 </style>
 </head>
 
@@ -2963,6 +3168,107 @@ function route() {
 }
 
 window.addEventListener("hashchange", route);
+function celebrate() {
+    const colors = [
+        "#e6b83e",
+        "#0071e3",
+        "#35b779",
+        "#e94f64",
+        "#8855dd"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        Object.assign(piece.style, {
+            left: Math.random() * 100 + "vw",
+            width: 5 + Math.random() * 8 + "px",
+            height: 8 + Math.random() * 12 + "px",
+            background: colors[i % colors.length],
+            animationDuration: 2 + Math.random() * 3 + "s",
+            animationDelay: Math.random() * 1.5 + "s",
+            borderRadius: i % 2 ? "50%" : "2px"
+        });
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 7000);
+    }
+}
+
+function podiumHTML() {
+    const scoreKey = room.mode + "_score";
+
+    const winners = [...players]
+        .sort((a, b) =>
+            Number(b[scoreKey] || 0) -
+            Number(a[scoreKey] || 0)
+        )
+        .slice(0, 3);
+
+    const classes = ["first", "second", "third"];
+
+    return `
+        <div class="podium">
+            ${winners.map((p, i) => `
+                <div class="podium-place ${classes[i]}">
+                    <div class="podium-avatar">
+                        ${icons[p.avatar - 1] || "⭐"}
+                    </div>
+
+                    <div class="podium-name">
+                        ${esc(p.nickname)}
+                    </div>
+
+                    <div class="podium-score">
+                        ${Number(p[scoreKey] || 0)}
+                        ${t("баллов", "ұпай")}
+                    </div>
+
+                    <div class="podium-block">
+                        ${i + 1}
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+const originalRenderResults = renderResults;
+
+renderResults = function(host, own) {
+    originalRenderResults(host, own);
+
+    const lastQuestion =
+        room.status === "results" &&
+        room.current_question >= questions.length;
+
+    if (room.status !== "finished" && !lastQuestion) {
+        return;
+    }
+
+    const leaderboard = document.getElementById("ranking");
+
+    if (leaderboard) {
+        leaderboard.insertAdjacentHTML(
+            "beforebegin",
+            podiumHTML()
+        );
+    }
+
+    const version = routeVersion;
+
+    setTimeout(() => {
+        if (
+            version === routeVersion &&
+            document.querySelector(".podium")
+        ) {
+            celebrate();
+        }
+    }, 5000);
+};
 
 route();
 

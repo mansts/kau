@@ -1,6 +1,6 @@
 window.APP_CONFIG = {
-    SUPABASE_URL: "YOUR_SUPABASE_URL",
-    SUPABASE_KEY: "YOUR_SUPABASE_PUBLISHABLE_KEY",
+    SUPABASE_URL: "https://lyvafdskhypvjezdomjx.supabase.co",
+    SUPABASE_KEY: "sb_publishable_jaKmwu-XwfgRFl6jsH-kgQ_qrEhcu1e",
 
     DEFAULT_LANGUAGE: "ru",
     AVAILABLE_LANGUAGES: ["ru", "kk"],

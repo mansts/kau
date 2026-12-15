@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Видео</title>
+
+  <script>
+    // ИМЕНА ВИДЕО
+    const video1 = "video1.mp4";
+    const video2 = "video2.mp4";
+    const video3 = "video3.mp4";
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 960px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <video id="v1" controls playsinline preload="metadata"></video>
+    <video id="v2" controls playsinline preload="metadata"></video>
+    <video id="v3" controls playsinline preload="metadata"></video>
+  </main>
+
+  <script>
+    document.getElementById("v1").src = video1;
+    document.getElementById("v2").src = video2;
+    document.getElementById("v3").src = video3;
+  </script>
+</body>
+</html>
